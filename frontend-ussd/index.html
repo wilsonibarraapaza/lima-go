@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lima Go! - USSD Emulator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts para darle un toque moderno al exterior y pixelado a la pantalla -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <div class="phone-container">
+        <!-- Parte superior del telefono (Parlante) -->
+        <div class="phone-speaker"></div>
+
+        <!-- Marca -->
+        <div class="phone-brand">LIMA GO!</div>
+
+        <!-- Pantalla verde retro -->
+        <div class="phone-screen-border">
+            <div class="phone-screen" id="screen">
+                <div class="status-bar">
+                    <span class="signal">📶 5G</span>
+                    <span class="battery">🔋 85%</span>
+                </div>
+                <div class="screen-content" id="screenContent">
+                    Iniciando sistema...
+                </div>
+                <!-- Input oculto para recibir tipeo del usuario web -->
+                <div class="input-line" id="inputLineContainer" style="display: none;">
+                    > <span id="currentInput"></span><span class="cursor">_</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones de accion principal -->
+        <div class="action-keys">
+            <button class="btn action-btn call-btn" onclick="handleCall()">📞</button>
+            <button class="btn action-btn menu-btn" onclick="handleBack()">ATRAS</button>
+            <button class="btn action-btn end-btn" onclick="handleEnd()">❌</button>
+        </div>
+
+        <!-- Teclado Numerico -->
+        <div class="numpad">
+            <button class="btn num-btn" onclick="typeChar('1')">1<span class="sub">oo</span></button>
+            <button class="btn num-btn" onclick="typeChar('2')">2<span class="sub">ABC</span></button>
+            <button class="btn num-btn" onclick="typeChar('3')">3<span class="sub">DEF</span></button>
+            
+            <button class="btn num-btn" onclick="typeChar('4')">4<span class="sub">GHI</span></button>
+            <button class="btn num-btn" onclick="typeChar('5')">5<span class="sub">JKL</span></button>
+            <button class="btn num-btn" onclick="typeChar('6')">6<span class="sub">MNO</span></button>
+            
+            <button class="btn num-btn" onclick="typeChar('7')">7<span class="sub">PQRS</span></button>
+            <button class="btn num-btn" onclick="typeChar('8')">8<span class="sub">TUV</span></button>
+            <button class="btn num-btn" onclick="typeChar('9')">9<span class="sub">WXYZ</span></button>
+            
+            <button class="btn num-btn" onclick="typeChar('*')">*</button>
+            <button class="btn num-btn" onclick="typeChar('0')">0<span class="sub">_</span></button>
+            <button class="btn num-btn" onclick="typeChar('#')">#</button>
+        </div>
+    </div>
+
+    <!-- Scripts de logica -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+{
+	"info": {
+		"_postman_id": "c1f10cf2-70b5-4b10-9118-2e06180fc572",
+		"name": "Lima Go! Backend MVP",
+		"description": "Colección de pruebas para validar todos los módulos del backend del proyecto Lima Go!",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Catálogo y Configuración",
+			"item": [
+				{
+					"name": "Listar Distritos Activos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/districts",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"districts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener Paraderos de Ruta 1 (Corredor Rojo)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/routes/1/stops",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"routes",
+								"1",
+								"stops"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. Operaciones y Tiempo Real",
+			"item": [
+				{
+					"name": "Enviar Ubicación GPS",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"vehicleId\": 1,\n  \"routeId\": 1,\n  \"latitude\": -12.0400,\n  \"longitude\": -76.9300,\n  \"speedKmh\": 45.0\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/operations/vehicle-locations",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"operations",
+								"vehicle-locations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Consultar ETA",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/operations/eta?routeId=1&stopId=3",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"operations",
+								"eta"
+							],
+							"query": [
+								{
+									"key": "routeId",
+									"value": "1"
+								},
+								{
+									"key": "stopId",
+									"value": "3"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "3. Reportes Ciudadanos e Incidentes",
+			"item": [
+				{
+					"name": "Crear Reporte Ciudadano",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"routeId\": 1,\n  \"reportType\": \"SECURITY\",\n  \"description\": \"Robo cerca al paradero Ceres\",\n  \"latitude\": -12.0255,\n  \"longitude\": -76.9189\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/reports/citizen",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"reports",
+								"citizen"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Consultar Incidentes Activos",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/reports/incidents/active",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"reports",
+								"incidents",
+								"active"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "4. Data Lake y Machine Learning",
+			"item": [
+				{
+					"name": "Consultar Archivos Data Lake",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/datalake/files",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"datalake",
+								"files"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Consultar Trabajos ETL",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/datalake/jobs",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"datalake",
+								"jobs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Consultar Catálogo de Modelos ML",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/ml/models",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"ml",
+								"models"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "5. Administración y Observabilidad",
+			"item": [
+				{
+					"name": "Consultar Parámetros de Sistema",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/admin/parameters",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"admin",
+								"parameters"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Actualizar Límite de Velocidad (Admin)",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/admin/parameters/MAX_SPEED_LIMIT_KMH?value=60",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"admin",
+								"parameters",
+								"MAX_SPEED_LIMIT_KMH"
+							],
+							"query": [
+								{
+									"key": "value",
+									"value": "60"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Revisar Estado de Salud (Healthcheck)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/observability/health",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"observability",
+								"health"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Consultar Logs de APIs (Tráfico)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/observability/api-logs?limit=10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"observability",
+								"api-logs"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}

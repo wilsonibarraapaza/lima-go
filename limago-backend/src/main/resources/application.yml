@@ -1,0 +1,27 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: limago-backend
+
+  profiles:
+    active: dev
+
+  jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+security:
+  jwt:
+    secret: cambiar_este_valor_por_uno_seguro_de_256_bits_a_continuacion_en_produccion_2026_limago_super_secret_key
+    expiration-minutes: 120
